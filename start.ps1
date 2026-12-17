@@ -13,8 +13,10 @@ if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
 # Docker Desktop installato ma spento? Lo avvio e aspetto che sia pronto.
 cmd /c "docker info >nul 2>nul"
 if ($LASTEXITCODE -ne 0) {
-    $dd = "$env:ProgramFiles\Docker\Docker\Docker Desktop.exe"
-    if (Test-Path $dd) { Write-Host "Avvio Docker Desktop..." -ForegroundColor Cyan; Start-Process $dd }
+    # Docker Desktop puo' essere installato per tutti (Program Files) o solo per l'utente (AppData)
+    $dd = @("$env:ProgramFiles\Docker\Docker\Docker Desktop.exe",
+            "$env:LOCALAPPDATA\Programs\DockerDesktop\Docker Desktop.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if ($dd) { Write-Host "Avvio Docker Desktop..." -ForegroundColor Cyan; Start-Process $dd }
     Write-Host -NoNewline "Attendo che Docker sia pronto"
     for ($i = 0; $i -lt 90; $i++) {
         Start-Sleep -Seconds 2; Write-Host -NoNewline "."
