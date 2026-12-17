@@ -1,22 +1,10 @@
 <html>
     <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>
             Elaborato Esame
         </title>
-        <style>
-            table {
-                font-family: Arial, Helvetica, sans-serif;
-                border-collapse: collapse;
-                width: 100%;
-                background-color: purple;
-            }
-
-            td,  th {
-                border: 1px solid #ddd;
-                padding: 8px;
-                color: white;
-            }
-        </style>
         <link rel="stylesheet" href="che_stile/stile_table.css">
     </head>
     <body>

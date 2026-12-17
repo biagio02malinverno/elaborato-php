@@ -1,105 +1,291 @@
+/* =========================================================================
+   Elaborato – Cartellino presenze
+   Stesso stile viola dell'originale, aggiornato: card, angoli arrotondati,
+   campi e pulsanti moderni, tabelle leggibili e layout responsive.
+   ========================================================================= */
+
+:root {
+    --viola: #7b1fa2;
+    --viola-scuro: #5c1380;
+    --viola-chiaro: #f3e8fa;
+    --sfondo: #f7f2fb;
+    --bordo: #e4d8ee;
+    --testo: #2d2236;
+    --testo-tenue: #6f6479;
+    --verde: #2f9e5b;
+    --verde-chiaro: #e7f7ee;
+    --rosso: #d93f4c;
+    --rosso-chiaro: #fdecee;
+    --raggio: 14px;
+    --ombra: 0 1px 2px rgba(60, 20, 90, .06), 0 8px 24px rgba(60, 20, 90, .08);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    padding: 1.25rem;
+    background: var(--sfondo);
+    color: var(--testo);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- card */
+/* ogni blocco principale della pagina diventa una card bianca centrata */
+body > div {
+    max-width: 1040px;
+    margin: 0 auto 1.25rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--bordo);
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+}
+
+div div { background: transparent; }
+
+/* tabelle messe direttamente nel body (es. elenco personale): stessa larghezza delle card */
+body > table {
+    max-width: 1040px;
+    margin: 0 auto 1.25rem;
+    background: #fff;
+    box-shadow: var(--ombra);
+}
+
+h1, h2, h3 { color: var(--viola-scuro); line-height: 1.25; }
+h1 { font-size: 1.6rem; margin: .75rem 0 1rem; }
+h3 { font-size: 1.05rem; font-weight: 600; color: var(--viola); }
+
+/* ------------------------------------------------------- menu (header) */
+/* il menu e' un <h1> con dentro i link: lo trasformo in una barra di "pillole" */
+h1:has(> a.nav, > a.current_page_item) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* i <br> prima e dopo il menu aggiungevano spazio vuoto nella card */
+div:has(> h1 > a.current_page_item) > br { display: none; }
+
+a.nav, a.current_page_item {
+    display: inline-block;
+    margin: 0;
+    padding: .6rem 1.1rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color .15s, color .15s, box-shadow .15s;
+}
+
+a.current_page_item {
+    color: var(--viola);
+    background: var(--viola-chiaro);
+    border: 1px solid transparent;
+}
+
+a.current_page_item:hover { background: #e9d6f5; }
+
+a.nav {
+    color: #fff;
+    background: var(--viola);
+    border: 1px solid var(--viola);
+    box-shadow: 0 4px 12px rgba(123, 31, 162, .3);
+}
+
+/* titoli di pagina con classe "nav" (es. ACCESSO, AGGIORNA) */
+h1.nav, h2.nav {
+    display: inline-block;
+    margin: .25rem 0 1rem;
+    padding: .6rem 1.6rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--viola), #9c27b0);
+    color: #fff;
+    font-size: 1.15rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(123, 31, 162, .3);
+}
+
+/* ------------------------------------------------------------- tabelle */
 table {
-    font-family: Arial, Helvetica, sans-serif;
-    border-collapse: collapse;
     width: 100%;
+    border: 1px solid var(--bordo);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--raggio);
+    overflow: hidden;
+    font-size: .95rem;
 }
 
 td, th {
-    border: 1px solid #ddd;
-    padding: 8px;
+    padding: .75rem .9rem;
+    border: none;
+    border-bottom: 1px solid var(--bordo);
+    text-align: left;
+    vertical-align: middle;
+    color: var(--testo);
 }
 
-tr:nth-child(even){background-color: #f2f2f2;}
-
-tr:hover {background-color: #ddd;}
+tr:last-child > td { border-bottom: none; }
 
 th {
-    padding-top: 12px;
-    padding-bottom: 12px;
-    text-align: left;
-    background-color: purple;
-    color: white;
+    background: var(--viola);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
 }
 
-input[type=button], input[type=submit], input[type=reset], input[type=file] {
-    background-color: purple;
+tr:nth-child(even) > td { background-color: #faf6fd; }
+tr:hover > td { background-color: var(--viola-chiaro); }
+
+/* foto nelle tabelle (elenco personale) */
+td img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--viola-chiaro);
+}
+
+/* righe timbri: puntuale (verde) / in ritardo (rosso), colori piu' morbidi */
+tr[style*="green"] > td { background-color: var(--verde-chiaro) !important; }
+tr[style*="red"] > td { background-color: var(--rosso-chiaro) !important; }
+tr[style*="green"] > td:first-child { box-shadow: inset 4px 0 0 var(--verde); }
+tr[style*="red"] > td:first-child { box-shadow: inset 4px 0 0 var(--rosso); }
+
+/* ------------------------------------------------------------- moduli */
+form { margin: 0; }
+form p { margin: .5rem 0 .25rem; font-weight: 500; }
+form p + br { display: none; }
+
+input[type=text], input[type=password], input[type=date], input[type=email], select {
+    width: min(100%, 360px);
+    margin: .3rem 0;
+    padding: .65rem .85rem;
+    border: 1px solid #d6c8e3;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--testo);
+    font: inherit;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+select { width: auto; min-width: 180px; cursor: pointer; }
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--viola);
+    box-shadow: 0 0 0 3px rgba(123, 31, 162, .18);
+}
+
+input[type=radio], input[type=checkbox] {
+    accent-color: var(--viola);
+    width: 1.05rem;
+    height: 1.05rem;
+    vertical-align: -2px;
+    margin: .2rem .35rem .2rem 0;
+}
+
+/* pulsanti */
+input[type=button], input[type=submit], input[type=reset] {
+    margin: .4rem .2rem;
+    padding: .7rem 1.5rem;
     border: none;
-    color: white;
-    padding: 16px 32px;
-    text-decoration: none;
-    margin: 4px 2px;
+    border-radius: 10px;
+    background: var(--viola);
+    color: #fff;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(123, 31, 162, .25);
+    transition: background-color .15s, transform .1s, box-shadow .15s;
+}
+
+input[type=button]:hover, input[type=submit]:hover, input[type=reset]:hover {
+    background: var(--viola-scuro);
+    box-shadow: 0 6px 18px rgba(123, 31, 162, .35);
+    transform: translateY(-1px);
+}
+
+input[type=button]:active, input[type=submit]:active { transform: translateY(0); }
+
+/* scelta file per la foto profilo */
+input[type=file] {
+    max-width: 100%;
+    margin: .4rem 0;
+    padding: .45rem;
+    border: 1px dashed #cdb6e0;
+    border-radius: 10px;
+    background: #fcf9fe;
+    color: var(--testo-tenue);
+    font: inherit;
+    font-size: .9rem;
+}
+
+input[type=file]::file-selector-button {
+    margin-right: .75rem;
+    padding: .45rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--viola-chiaro);
+    color: var(--viola);
+    font-weight: 600;
     cursor: pointer;
 }
 
-input :hover {
-    box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24),0 17px 50px 0 rgba(0,0,0,0.19); 
-    background-color: white;
-    color: purple;
+/* foto profilo grande (pagina utente) */
+body > div > img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: .75rem;
+    border-radius: var(--raggio);
+    object-fit: cover;
+    box-shadow: var(--ombra);
 }
 
-.nav
-{
-    border: 1px solid #3C3C3C;
-    background-color: purple;
-    display: inline-block;
-    margin-left: 0.50em;
-    padding: 1em 1.5em;
-    letter-spacing: 0.50em;
-    text-decoration: none;
-    font-size: 1.8em;
-    font-weight: 600;
-    text-transform: uppercase;
-    outline: 0;
-    color: white;
-    border: 1px solid white;
-    border-radius: 4px;
-
-}
-div{
-    background-color: lavenderblush;
+/* ------------------------------------------------------------- footer */
+#wrapper1 {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: .5rem 1rem 1.5rem;
 }
 
+#footer { text-align: center; }
+#footer .title h2 { margin: 0 0 .25rem; font-size: 1rem; color: var(--testo-tenue); }
+#footer .title .byline { font-size: .85rem; color: var(--testo-tenue); }
 
-#footer
-{
-    padding: 2em 0em 2em 0em;
-    text-align: center;
-}
+#copyright { overflow: hidden; padding: 2rem 0; border-top: 1px solid var(--bordo); }
+#copyright p, #copyright a { text-align: center; color: var(--testo-tenue); text-decoration: none; }
 
+/* --------------------------------------------------------- responsive */
+@media (max-width: 720px) {
+    body { padding: .6rem; }
+    body > div { padding: 1rem; margin-bottom: .75rem; border-radius: 12px; }
 
-#footer .title h2
-{
-    color: #3C3C3C;
-}
+    a.nav, a.current_page_item { padding: .5rem .85rem; font-size: .72rem; letter-spacing: .05em; }
 
+    /* le tabelle larghe scorrono in orizzontale invece di uscire dallo schermo */
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    td, th { padding: .6rem .7rem; white-space: nowrap; }
 
-#footer .title .byline
-{
-    letter-spacing: normal;
-    text-transform: capitalize;
-    font-size: 1.6em;
-    color: #3C3C3C;
-}
-
-/*********************************************************************************/
-/* Copyright                                                                     */
-/*********************************************************************************/
-
-#copyright
-{
-    overflow: hidden;
-    padding: 5em 0em;
-    border-top: 1px solid #3C3C3C;
-}
-
-#copyright p
-{
-    text-align: center;
-    color: #3C3C3C;
-}
-
-#copyright a
-{
-    text-decoration: none;
-    color: #3C3C3C;
+    input[type=text], input[type=password], input[type=date], input[type=email] { width: 100%; }
+    input[type=button], input[type=submit] { width: 100%; max-width: 360px; margin: .35rem 0; }
 }
