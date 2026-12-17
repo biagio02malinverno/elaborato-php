@@ -1,0 +1,105 @@
+table {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+td, th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: purple;
+    color: white;
+}
+
+input[type=button], input[type=submit], input[type=reset], input[type=file] {
+    background-color: purple;
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    text-decoration: none;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+input :hover {
+    box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24),0 17px 50px 0 rgba(0,0,0,0.19); 
+    background-color: white;
+    color: purple;
+}
+
+.nav
+{
+    border: 1px solid #3C3C3C;
+    background-color: purple;
+    display: inline-block;
+    margin-left: 0.50em;
+    padding: 1em 1.5em;
+    letter-spacing: 0.50em;
+    text-decoration: none;
+    font-size: 1.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    outline: 0;
+    color: white;
+    border: 1px solid white;
+    border-radius: 4px;
+
+}
+div{
+    background-color: lavenderblush;
+}
+
+
+#footer
+{
+    padding: 2em 0em 2em 0em;
+    text-align: center;
+}
+
+
+#footer .title h2
+{
+    color: #3C3C3C;
+}
+
+
+#footer .title .byline
+{
+    letter-spacing: normal;
+    text-transform: capitalize;
+    font-size: 1.6em;
+    color: #3C3C3C;
+}
+
+/*********************************************************************************/
+/* Copyright                                                                     */
+/*********************************************************************************/
+
+#copyright
+{
+    overflow: hidden;
+    padding: 5em 0em;
+    border-top: 1px solid #3C3C3C;
+}
+
+#copyright p
+{
+    text-align: center;
+    color: #3C3C3C;
+}
+
+#copyright a
+{
+    text-decoration: none;
+    color: #3C3C3C;
+}

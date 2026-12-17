@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Avvia elaborato (Docker)",
+      "type": "shell",
+      "windows": { "command": "powershell -NoProfile -ExecutionPolicy Bypass -File start.ps1" },
+      "linux": { "command": "./start.sh" },
+      "osx": { "command": "./start.sh" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ferma elaborato",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    },
+    {
+      "label": "Azzera database (dati demo)",
+      "type": "shell",
+      "windows": { "command": "powershell -NoProfile -ExecutionPolicy Bypass -File start.ps1 reset" },
+      "linux": { "command": "./start.sh reset" },
+      "osx": { "command": "./start.sh reset" },
+      "problemMatcher": []
+    }
+  ]
+}

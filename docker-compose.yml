@@ -1,0 +1,56 @@
+# Avvio: ./start.sh (macOS/Linux) oppure start.bat (Windows), o direttamente: docker compose up -d --build
+#   Sito:        http://localhost:8000
+#   phpMyAdmin:  http://localhost:8081   (login automatico come root)
+name: elaborato
+
+services:
+  web:
+    build: ./docker
+    ports:
+      - "8000:80"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: root
+      DB_NAME: cartellino
+    # su Linux la cartella montata appartiene all'utente del PC: la rendo scrivibile per gli upload
+    command: bash -c "chmod 777 /var/www/html/immagini && exec apache2-foreground"
+    volumes:
+      # il codice e' montato dal disco: modifichi un file in VS Code e ricarichi la pagina
+      - ./app:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: cartellino
+    command: >
+      --sql-mode=NO_ENGINE_SUBSTITUTION
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:
